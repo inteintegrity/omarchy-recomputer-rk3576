@@ -1,64 +1,66 @@
 # Omarchy for Seeed reComputer RK3576
 
-在 **Seeed Studio reComputer RK3576 Dev Kit** 上运行 Omarchy 的社区移植项目。当前镜像为 **2026-12-10 r3**，基于 Arch Linux ARM 和 Omarchy 4.6.0。
+A community port of **Omarchy for the Seeed Studio reComputer RK3576 Dev Kit**. The current image is **2026-12-10 r3**, built on Arch Linux ARM and Omarchy 4.6.0.
 
-**[下载系统镜像](https://huggingface.co/datasets/xxymood/omarchy-recomputer-rk3576)** · [构建说明](docs/BUILD.md) · [硬件验证](docs/VALIDATION.md) · [组件来源](docs/COMPONENTS.md)
+**[Download the image](https://huggingface.co/datasets/xxymood/omarchy-recomputer-rk3576)** · [Build notes](docs/BUILD.md) · [Hardware validation](docs/VALIDATION.md) · [Component sources](docs/COMPONENTS.md)
 
 ![Omarchy desktop on reComputer RK3576](docs/images/desktop.png)
 
-这是针对该板型的社区镜像和移植工具集，尚未成为 Omarchy 官方硬件支持。RK3588 尚未验证。
+This is a board-specific community image and porting toolkit. It is not official Omarchy hardware support. RK3588 boards have not been validated. The detailed documents linked above are currently in Chinese.
 
-## 当前可用
+## Features
 
-- HDMI 1080p60 Hyprland / Quickshell 桌面，Panfrost / Mesa 硬件渲染。
-- 首次启动创建自己的账户，随后进入图形登录；没有默认账号或密码。
-- 有线网络、Wi-Fi 联网及重启自动重连。
-- 蓝牙控制器启动和扫描，USB 键鼠及 USB 摄像头采集。
-- FFmpeg RKMPP 硬解，MPV 使用 `rkmpp-copy` 播放；系统 FFmpeg 保持原样。
-- PipeWire、Fcitx5 中文输入、foot 终端及 AI CLI 按需安装钩子。
-- GPT、文件系统、完整解压哈希及全新卡首次启动验证。
+- Hyprland and Quickshell desktop over HDMI at 1080p60, with Panfrost/Mesa hardware rendering.
+- First-boot account creation followed by graphical login; no default account or password.
+- Wired networking, Wi-Fi connectivity, and automatic Wi-Fi reconnection after reboot.
+- Bluetooth controller initialization and scanning, USB keyboard/mouse support, and USB camera capture.
+- FFmpeg hardware decoding through Rockchip MPP and MPV playback using `rkmpp-copy`, without replacing system FFmpeg.
+- PipeWire, Fcitx5 Chinese input, the foot terminal, and on-demand AI CLI installation hooks.
+- GPT, filesystem, complete decompression hash, and fresh-card first-boot validation.
 
-## 下载和启动
+## Download and boot
 
-1. 从 Hugging Face 下载 `rk3576-omarchy-desktop-20261210.img.gz` 和对应 `.sha256` 文件，验证下载哈希。
-2. 将镜像写入用于这块板的存储卡，使用 **16GB 或更大**的卡。压缩约 **2.49GiB**，展开 **12GiB**。
-3. 接入 HDMI、键盘和有线网络，启动后在 tty1 创建账户和至少 8 字符的密码。
-4. 建号后进入图形登录；SSH 在初始化后开放。root 账户锁定。
+1. Download `rk3576-omarchy-desktop-20261210.img.gz` and its `.sha256` file from Hugging Face. Verify the download checksum.
+2. Flash the image to a card for this board. Use a **16GB or larger** card. The download is approximately **2.49GiB** and expands to **12GiB**.
+3. Connect HDMI, a keyboard, and wired Ethernet. On first boot, create your account on tty1 with a password of at least eight characters.
+4. Sign in at the graphical login screen. SSH becomes available after account initialization. The root account is locked.
 
-压缩镜像 SHA-256：
+Compressed image SHA-256:
 
 ```text
 951064de161ccc4ce97655389552450503bc9d7c9dddf44d4af8bf822747389e
 ```
 
-镜像和校验文件保存在 [Hugging Face](https://huggingface.co/datasets/xxymood/omarchy-recomputer-rk3576)。GitHub 保存移植脚本、文档和精选验证材料。
+Images and checksums are hosted on [Hugging Face](https://huggingface.co/datasets/xxymood/omarchy-recomputer-rk3576). This GitHub repository contains porting scripts, documentation, and selected validation records.
 
-## 支持边界
+## Current limitations
 
-当前使用配套 `6.1.172-vendor-rk35xx` BSP、原版板级 DTB、U-Boot 和 ext4。未应用候选 GPU 供电补丁；Panfrost 在 initramfs 中提前加载。
+The image uses the matched `6.1.172-vendor-rk35xx` BSP, the original board DTB, U-Boot, and ext4. The candidate GPU supply DTB patch is not applied; Panfrost loads early in the initramfs.
 
-- 通用滚动升级、引导器切换和工厂重置保留打样保护，尚无验证完成的板级更新回退方案。
-- 没有 Btrfs 快照或自动根分区扩容，完整官方应用目录未全部预装。
-- MPV 直接零拷贝未通过；4K 快速配置仍有掉帧。10-bit H.265 只验证了 FFmpeg 解码。
-- 实际音频发声/录音、蓝牙配对传输、断电冷启动、休眠和长期稳定性尚未完整验证。
-- NPU 曾用临时 RKNN 运行库完成合成输入推理；镜像不预装完整 RKNN SDK。
+- Generic rolling upgrades, bootloader switching, and factory reset are guarded. A validated board-specific update and rollback lifecycle is not yet implemented.
+- Btrfs snapshots and automatic root partition expansion are not supported. The full official application catalog is not preinstalled.
+- MPV direct zero-copy decoding did not pass validation. Playback uses `rkmpp-copy`; 4K playback still drops frames with the fast profile. Only FFmpeg decoding was verified for 10-bit H.265.
+- Audible playback, microphone recording, Bluetooth pairing/data transfer, cold power-on, suspend/resume, and long-duration stability have not been fully validated.
+- NPU inference passed with a temporary RKNN runtime and synthetic input. The image does not include the complete RKNN SDK.
 
-完整证据及测试条件见 [硬件验证](docs/VALIDATION.md)。
+See [hardware validation](docs/VALIDATION.md) for test conditions and evidence. Wi-Fi, Bluetooth, and camera results come from dedicated hardware tests; those tests were not all repeated during the r3 fresh-card boot session.
 
-## 源码结构
+## Repository layout
 
-| 路径 | 内容 |
+| Path | Contents |
 | --- | --- |
-| `tools/omarchy/` | BSP 打包、根文件系统配置、initramfs、镜像组装与验证工具 |
-| `tools/recomputer_firstboot.sh` | 被配置脚本复用的首启建号基础模板 |
-| `tools/rk3576_image_remote.py` | 历史真机测试的 SSH 传输辅助工具 |
-| `docs/` | 构建依赖、组件来源和验证说明 |
-| `checksums/` | 发布镜像 SHA-256 |
+| `tools/omarchy/` | BSP packaging, root filesystem configuration, initramfs, image assembly, and validation scripts |
+| `tools/recomputer_firstboot.sh` | Base first-boot account-creation template reused by configuration scripts |
+| `tools/rk3576_image_remote.py` | SSH transport helper used for historical hardware tests |
+| `docs/` | Build dependencies, component provenance, and validation notes |
+| `checksums/` | SHA-256 files for the published image |
 
-脚本仍依赖原始 BSP 归档、阶段元数据和既有构建根目录，**当前不是克隆后即可一键完整重建的构建系统**。缺失输入和原始流程见构建说明。
+The scripts still depend on local BSP archives, stage metadata, and existing build roots. **This is not yet a clone-and-build, one-command image builder.** See the build notes for the required inputs and original workflow.
 
-## 反馈与许可
+## Reporting issues
 
-报告问题时请提供板型、镜像日期、内核版本、复现步骤和相关日志，并移除凭据。
+Include your board model, image date, kernel version, reproduction steps, and relevant logs. Remove credentials before posting logs.
 
-感谢 Omarchy、Arch Linux ARM、Armbian、Seeed、Mesa 和 Rockchip 媒体栈项目。各组件及引用代码保留各自上游许可，本仓库不对第三方组件重新授权，详见 [组件说明](docs/COMPONENTS.md)。
+## Upstream projects and licensing
+
+Thanks to Omarchy, Arch Linux ARM, Armbian, Seeed, Mesa, and the Rockchip media projects. Components and incorporated code retain their respective upstream licenses. This repository does not relicense third-party components; see [component sources and licensing](docs/COMPONENTS.md).
