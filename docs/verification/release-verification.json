@@ -1,0 +1,26 @@
+{
+  "artifact": "rk3576-omarchy-desktop-20261210.img.gz",
+  "compressed_bytes": 2673201058,
+  "compressed_sha256": "951064de161ccc4ce97655389552450503bc9d7c9dddf44d4af8bf822747389e",
+  "raw_bytes": 12884901888,
+  "raw_sha256": "410eab875de10a01fa6b01cabbb17b741e9eaaef03a17eb6ac9daf19551d90ad",
+  "gpt_crc_and_partition_arrays_passed": true,
+  "e2fsck_both_partitions_passed": true,
+  "complete_gzip_decompression_hash_passed": true,
+  "image_content_checks_passed": true,
+  "fresh_card_boot_tested": true,
+  "fresh_card_boot_evidence": "fresh-boot-verification.json",
+  "hardware_video_decode_verified": true,
+  "hardware_video_decode_evidence": "hardware-video-verification.json",
+  "mpv_playback_verified": true,
+  "no_preconfigured_owner_or_password": true,
+  "known_limits": [
+    "MPV direct zero-copy rkmpp is unavailable; playback uses rkmpp-copy",
+    "10-bit H.265 decode is verified; MPV 10-bit rendering is not",
+    "Audible audio and microphone recording are not verified",
+    "4K MPV playback drops about 7 frames per 5 seconds with --profile=fast",
+    "No Btrfs snapshots, factory reset, automatic root expansion or generic upgrade rollback",
+    "Cold power-off RTC, suspend/resume and long-duration stress are not fully tested",
+    "Wi-Fi was not configured during the fresh-boot session; camera and Bluetooth were not retested on that boot"
+  ]
+}

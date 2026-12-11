@@ -1,0 +1,25 @@
+[Unit]
+Description=Create the owner account on first boot
+After=local-fs.target systemd-user-sessions.service
+Before=lightdm.service ssh.service getty@tty1.service
+Wants=systemd-user-sessions.service
+ConditionPathExists=!/var/lib/recomputer-firstboot/owner-created
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/recomputer-firstboot
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+Environment=TERM=linux
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

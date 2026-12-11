@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Checking RK3576 prototype update support
+When = PreTransaction
+Exec = /usr/local/libexec/recomputer-prototype-guard
+AbortOnFail

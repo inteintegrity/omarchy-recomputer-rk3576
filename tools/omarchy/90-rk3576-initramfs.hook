@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = linux-recomputer-rk3576-vendor
+
+[Action]
+Description = Building the matching RK3576 vendor initramfs
+When = PostTransaction
+Exec = /usr/bin/recomputer-rebuild-initramfs

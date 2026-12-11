@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "image": "artifacts/2026-12-10-omarchy-live/rk3576-omarchy-desktop-20261210.img.gz",
+  "image_sha256": "951064de161ccc4ce97655389552450503bc9d7c9dddf44d4af8bf822747389e",
+  "fresh_card_boot_tested": true,
+  "board": "Seeed reComputer RK3576 Dev Kit",
+  "kernel": "6.1.172-vendor-rk35xx",
+  "first_owner_created": "seeed",
+  "ssh_available_after_owner_setup": true,
+  "desktop": {
+    "compositor": "Hyprland 0.57.2",
+    "shell": "Quickshell",
+    "display": "HDMI-A-1 1920x1080@60"
+  },
+  "opencode": {
+    "package": "opencode 2.5.0-1",
+    "version": "v2.5.0",
+    "autoload_observed": true
+  },
+  "video_stack": {
+    "prefix": "/opt/recomputer-video",
+    "ffmpeg_rk_rkmpp": true,
+    "mpv_rk": "0.42.0"
+  },
+  "failed_system_services": 0,
+  "wifi_connected_in_session": false,
+  "notes": "First boot, account creation, SSH, desktop, OpenCode autoload and the hardware-video entries were confirmed on a freshly flashed r3 card. Wi-Fi was not configured in this session; camera and Bluetooth were not retested on this boot."
+}

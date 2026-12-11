@@ -1,0 +1,41 @@
+{
+  "omarchy_commit": "1b37ae97a9c2f52ed8ad156182f6b6505175d10e",
+  "downloads": [
+    {
+      "name": "omarchy-source.tar.gz",
+      "url": "https://codeload.github.com/omacom/omarchy/tar.gz/1b37ae97a9c2f52ed8ad156182f6b6505175d10e",
+      "bytes": 25077032,
+      "sha256": "f65bb176e97f19a16b51baef2befc68c68a13b76008497997e8d6aab8eb81bdc"
+    },
+    {
+      "name": "omarchy.db",
+      "url": "https://pkgs.omarchy.org/stable/aarch64/omarchy.db",
+      "bytes": 139617,
+      "sha256": "bc3f6fa58fbf87f77eb1ba6ea2c00895c2df782c307ebc0af5679bc2546b479e"
+    },
+    {
+      "name": "omarchy.gpg",
+      "url": "https://raw.githubusercontent.com/omacom/omarchy-pkgs/master/pkgbuilds/omarchy-keyring/omarchy.gpg",
+      "bytes": 2277,
+      "sha256": "9f8c649ef5cf9326d276f74383d4811c08cf91f4a3eb6748f7eb8cd7ba645989"
+    },
+    {
+      "name": "core.db",
+      "url": "https://arm-stable-mirror.omarchy.org/aarch64/core/core.db",
+      "bytes": 257518,
+      "sha256": "35aff8083b417a78b238d9af57350276d569b259cd553e5c397e936157747e4e"
+    },
+    {
+      "name": "extra.db",
+      "url": "https://arm-stable-mirror.omarchy.org/aarch64/extra/extra.db",
+      "bytes": 10820750,
+      "sha256": "6a03f4986a61e6c437c7685c4cdb8e227f9c6f334ba9b27479fbc1a3635652cf"
+    },
+    {
+      "name": "alarm.db",
+      "url": "https://arm-stable-mirror.omarchy.org/aarch64/alarm/alarm.db",
+      "bytes": 62319,
+      "sha256": "f8c9c2192bbe546dbab23d642726677104c14bd4f8753868c80f90a25ba8575f"
+    }
+  ]
+}

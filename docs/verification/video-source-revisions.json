@@ -1,0 +1,20 @@
+[
+  {
+    "name": "mpp",
+    "repo": "nyanmisaka/mpp",
+    "ref": "jellyfin-mpp",
+    "commit": "848b885f95587994a53216e435f650041a894e31"
+  },
+  {
+    "name": "rga",
+    "repo": "nyanmisaka/rk-mirrors",
+    "ref": "jellyfin-rga",
+    "commit": "1d330cc28551943bed3380261a5a9c6fbd58ff53"
+  },
+  {
+    "name": "ffmpeg",
+    "repo": "nyanmisaka/ffmpeg-rockchip",
+    "ref": "master",
+    "commit": "9f4b3ed30399f2fb84579c4597482940638e0442"
+  }
+]

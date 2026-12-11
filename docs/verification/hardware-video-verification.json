@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-10",
+  "board": "Seeed reComputer RK3576 Dev Kit",
+  "kernel": "6.1.172-vendor-rk35xx",
+  "system": "Omarchy 4.6.0 / Arch Linux ARM",
+  "board_verified": true,
+  "hardware_decode_verified": true,
+  "mpv_playback_verified": true,
+  "image_rebuild_allowed": true,
+  "sources": {
+    "ffmpeg_rockchip": {
+      "commit": "9f4b3ed30399f2fb84579c4597482940638e0442",
+      "sha256": "a05040569bbf2515a8a2a400c632cd6d4b4e638265d258a6b2a138fd47d0d7d9"
+    },
+    "mpp": {
+      "commit": "848b885f95587994a53216e435f650041a894e31",
+      "sha256": "a48862fd054c930f81135b7cc9f561a0ee1fa6a2094db3f664f9c3a012b24ff8"
+    },
+    "rga": {
+      "commit": "1d330cc28551943bed3380261a5a9c6fbd58ff53",
+      "sha256": "30bd712507fcc6be075cd4aaa2622d46fde203fa6f3418b85d0fc1e2136b8ec4"
+    }
+  },
+  "build": {
+    "installed_prefix": "/opt/recomputer-video",
+    "ffmpeg_version": "9.1",
+    "libavcodec": "63.24.100",
+    "libavutil": "61.19.100",
+    "libavfilter": "12.8.100",
+    "mpp": "1.3.9",
+    "rga": "2.1.0",
+    "configure": "--enable-version3 --enable-libdrm --enable-rkmpp --enable-rkrga --enable-shared --disable-static --disable-doc --disable-debug",
+    "system_libraries_replaced": false,
+    "prefix_archive": "artifacts/2026-12-10-video-hwaccel/prebuilt/prefix.tar.gz",
+    "prefix_archive_sha256": "95a92eeaa81909f86c95661ed507a28eb4cefbc904886dcf3f90ef78e62cddff"
+  },
+  "decoders": {
+    "present": [
+      "h264_rkmpp",
+      "hevc_rkmpp",
+      "mjpeg_rkmpp",
+      "vp9_rkmpp",
+      "av1_rkmpp",
+      "mpeg2_rkmpp"
+    ],
+    "hwaccel_method": "rkmpp",
+    "rga_filters": [
+      "scale_rkrga",
+      "vpp_rkrga",
+      "overlay_rkrga"
+    ]
+  },
+  "ffmpeg_decode_tests": {
+    "method": "decode to null, ARMv8-A build, user/group video access, 6 s H.264/H.265 1080p, 5 s H.265 4K and 10-bit",
+    "hardware": {
+      "h264_1080p": {
+        "wall_s": 0.6,
+        "user_s": 0.282,
+        "sys_s": 0.49,
+        "decoder": "h264_rkmpp",
+        "frames": 180,
+        "errors": 0
+      },
+      "hevc_1080p": {
+        "wall_s": 0.579,
+        "user_s": 0.298,
+        "sys_s": 0.396,
+        "decoder": "hevc_rkmpp",
+        "frames": 180,
+        "errors": 0
+      },
+      "hevc_4k": {
+        "wall_s": 1.51,
+        "user_s": 0.57,
+        "sys_s": 0.855,
+        "decoder": "hevc_rkmpp",
+        "frames": 150,
+        "errors": 0
+      },
+      "hevc_10bit_1080p": {
+        "wall_s": 0.536,
+        "user_s": 0.269,
+        "sys_s": 0.334,
+        "decoder": "hevc_rkmpp",
+        "frames": 150,
+        "errors": 0
+      }
+    },
+    "software_baseline": {
+      "h264_1080p": {
+        "wall_s": 0.555,
+        "user_s": 2.487,
+        "sys_s": 0.288,
+        "decoder": "h264"
+      },
+      "hevc_1080p": {
+        "wall_s": 0.927,
+        "user_s": 4.465,
+        "sys_s": 0.232,
+        "decoder": "hevc"
+      },
+      "hevc_4k": {
+        "wall_s": 2.427,
+        "user_s": 12.715,
+        "sys_s": 0.468,
+        "decoder": "hevc"
+      },
+      "hevc_10bit_1080p": {
+        "wall_s": 0.692,
+        "user_s": 3.368,
+        "sys_s": 0.199,
+        "decoder": "hevc"
+      }
+    },
+    "user_cpu_reduction": {
+      "h264_1080p": "8.8x",
+      "hevc_1080p": "15.0x",
+      "hevc_4k": "22.3x",
+      "hevc_10bit_1080p": "12.5x"
+    },
+    "hwaccel_auto_selection": "ffmpeg -hwaccel rkmpp selects h264_rkmpp/hevc_rkmpp; zero decode errors"
+  },
+  "mpv": {
+    "version": "0.42.0",
+    "working_mode": "rkmpp-copy (copy-back hardware decode, EGL/GPU render)",
+    "direct_zero_copy": {
+      "attempted": true,
+      "worked": false,
+      "evidence": "mpv --hwdec=rkmpp logs 'Could not create device.' because the VO drmprime interop registers an AV_HWDEVICE_TYPE_DRM device while mpv requires an RKMPP device for the non-copy path; it then falls back to software"
+    },
+    "playback": {
+      "h264_1080p": {
+        "hardware_decoding": true,
+        "mode": "rkmpp-copy",
+        "dropped_5s_with_audio_and_fast_profile": 1,
+        "audio_sink": "pipewire"
+      },
+      "hevc_1080p": {
+        "hardware_decoding": true,
+        "mode": "rkmpp-copy",
+        "dropped_5s_with_audio_and_fast_profile": 2,
+        "audio_sink": "pipewire"
+      },
+      "hevc_4k": {
+        "hardware_decoding": true,
+        "mode": "rkmpp-copy",
+        "dropped_5s_fast_profile_no_audio_track": 7
+      }
+    },
+    "without_fast_profile": {
+      "h264_1080p_dropped_5s": 5,
+      "hevc_1080p_dropped_5s": 4,
+      "hevc_4k_dropped_5s": 60
+    },
+    "window": {
+      "class": "mpv",
+      "title": "h264_1080p.mp4 - mpv",
+      "mapped": true,
+      "screenshot": "artifacts/2026-12-10-video-hwaccel/board-logs/mpv-window.png"
+    },
+    "seek": {
+      "h264_start_2s_length_3s": true,
+      "hardware_decoding": true
+    },
+    "wrapper": "/usr/local/bin/mpv-rk uses --profile=fast --vo=gpu --hwdec=rkmpp-copy",
+    "desktop_entry": "/usr/share/applications/mpv-rk.desktop",
+    "release_after_stop": "no /dev/mpp_service holders, no ffmpeg or mpv processes"
+  },
+  "regression": {
+    "usb_camera": {
+      "device": "/dev/video0",
+      "frames_captured": 3,
+      "resolution": "640x480",
+      "exit_code": 0
+    },
+    "desktop": {
+      "monitor": "HDMI-A-1",
+      "mode": "1920x1080",
+      "refresh": 60
+    },
+    "network": {
+      "end0": "connected",
+      "wlan0": "connected"
+    },
+    "bluetooth": {
+      "powered": true
+    },
+    "failed_system_services": 0
+  },
+  "limits": {
+    "zero_copy_direct_path": "not available with mpv 0.42 on this Wayland session; rkmpp-copy used",
+    "ten_bit_rendering": "10-bit H.265 decode via rkmpp verified at the FFmpeg CLI; MPV rendering of 10-bit not tested",
+    "audio": "audio decoded and routed to PipeWire; audible output not verified",
+    "four_k_playback": "with --profile=fast about 7 dropped frames per 150 frames; without it about 60",
+    "afbc": "not enabled in this round"
+  },
+  "evidence": {
+    "verify_stdout": "artifacts/2026-12-10-video-hwaccel/board-verify.stdout.txt",
+    "logs": "artifacts/2026-12-10-video-hwaccel/board-logs/",
+    "monitors": "artifacts/2026-12-10-video-hwaccel/hypr-monitors.json"
+  },
+  "_publication": {
+    "source": "artifacts/2026-12-10-video-hwaccel/verification.json",
+    "redactions": [
+      "lab login address",
+      "build-user home path",
+      "network names",
+      "Bluetooth controller address"
+    ]
+  }
+}

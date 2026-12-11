@@ -1,0 +1,20 @@
+# Local BSP backups, credentials, images and build outputs.
+/artifacts/
+/organization.json
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.img
+*.img.gz
+*.iso
+*.pkg.tar.*
+*.tar.gz
+*.tar.xz
+*.vhdx
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+/README.txt
